@@ -17,7 +17,7 @@ A design study of a simple, student-targeted stationery shop, executed under the
 | **Brand** | POCO POCO |
 | **Theme** | Character / Kawaii |
 | **Target** | Elementary & middle-school students |
-| **Live Site (planned)** | `design.stationery-character.riumu.net` |
+| **Live Site** | [design.stationery-character.riumu.net](https://design.stationery-character.riumu.net/) |
 
 ## Design Concept
 
@@ -52,7 +52,7 @@ Restart the agent; it is matched automatically by the skill's `description` (ski
 
 ## Part of
 
-stationery study — 1 of 4. Navigator: [stationery](../README.md)
+stationery study — 1 of 4. Navigator: [design showroom](https://design-showroom.riumu.net/)
 
 ---
 
@@ -71,7 +71,7 @@ stationery study — 1 of 4. Navigator: [stationery](../README.md)
 | **ブランド** | POCO POCO（ポコポコ）|
 | **テーマ** | キャラクター ・ かわいい |
 | **対象** | 小学生・中学生 |
-| **公開URL（予定）** | `design.stationery-character.riumu.net` |
+| **公開URL** | [design.stationery-character.riumu.net](https://design.stationery-character.riumu.net/) |
 
 ## デザインコンセプト
 
@@ -92,4 +92,4 @@ stationery study — 1 of 4. Navigator: [stationery](../README.md)
 ## シリーズ
 
 文房具デザイン研究シリーズ4作のうち1作。
-ナビゲーターページ: [stationery](../README.md)
+ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
