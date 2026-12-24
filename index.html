@@ -5,387 +5,523 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>POCO POCO — かわいい文房具のお店</title>
   <meta name="description" content="しずく、まめ、ふくちゃん。POCO POCO のキャラクター文具と毎日のお勉強グッズ。小学生・中学生のためのかわいい文房具屋さん。" />
+  <meta name="theme-color" content="#fff8f3" />
+  <link rel="canonical" href="https://design.stationery-character.riumu.net/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%23ff7ba1'/%3E%3Ccircle cx='16' cy='21' r='4' fill='%23fff'/%3E%3Ccircle cx='32' cy='21' r='4' fill='%23fff'/%3E%3Cpath d='M17 27h14a7 7 0 0 1-14 0z' fill='%233a2b3e'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="POCO POCO" />
+  <meta property="og:title" content="POCO POCO — かわいい文房具のお店" />
+  <meta property="og:description" content="しずく、まめ、ふくちゃん。POCO POCO のキャラクター文具と毎日のお勉強グッズ。小学生・中学生のためのかわいい文房具屋さん。" />
+  <meta property="og:url" content="https://design.stationery-character.riumu.net/" />
+  <meta property="og:image" content="https://design.stationery-character.riumu.net/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="POCO POCO — 毎日のお勉強を、ちょっとたのしく。" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    :where(html,body){line-break:strict;word-break:normal;overflow-wrap:break-word;hanging-punctuation:allow-end}
-    :where(h1,h2,h3,h4,p,li,dt,dd,a,span,small,strong,em){line-break:strict;word-break:auto-phrase;overflow-wrap:break-word}
-    :where(h1,h2,h3,h4,[class*=title]){text-wrap:balance}
-    :where(p,li,dd){text-wrap:pretty}
     :root{
-      --bg:#fff8f3;--card:#fff;--ink:#3a2b3e;--soft:#7a6e7e;
-      --pink:#ffb3c6;--pink-d:#ff7ba1;--yellow:#ffe566;
-      --blue:#a8dcee;--green:#b8e6a8;--cream:#fff0d6;
-      --font:'Zen Maru Gothic','M PLUS Rounded 1c',sans-serif;
+      --bg:#fff8f3;--card:#fff;--ink:#3a2b3e;--soft:#6f6373;
+      --pink:#ffb3c6;--yellow:#ffe566;--blue:#a8dcee;--green:#b8e6a8;--cream:#fff0d6;
+      /* 濃いピンクは役目で分ける：d＝飾り、h＝24px 以上の文字（3:1 以上）、t＝小さい文字（4.5:1 以上） */
+      --pink-d:#ff7ba1;--pink-h:#f33f73;--pink-t:#dc1e54;
+      --font:'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif;
+      --bar:73px;--sec:3.5rem;--gut:clamp(1.2rem,4vw,3rem);
+      --side:max(var(--gut),calc((100% - 1004px)/2)); /* どの節もこの余白で、左端と右端を同じ線に置く */
+      --r:20px;--shadow:5px 5px 0 var(--ink);--spring:cubic-bezier(.3,1.45,.5,1);
     }
-    html{scroll-behavior:smooth}
-    body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;line-height:1.75;overflow-x:hidden}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 8px)}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;line-height:1.75;line-break:strict;word-break:normal;overflow-wrap:break-word}
+    h1,h2,h3{text-wrap:balance}
+    p,dd{text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}   /* 折れるのは句読点と <wbr> の所だけ */
+    ul{list-style:none}
     a{color:inherit;text-decoration:none}
+    .like,.info-card{--pink-t:#c11a4a} /* 色の付いた地に載る文字は、ピンクを 1 段濃くする */
+    .ph{display:inline-block} /* 語のまとまり。折り返しはこの切れ目で起きる */
+    @media(width<960px){.paren{margin-left:-.45em}} /* 行頭に来る「（」「「」の、左の空き半文字ぶんを詰める */
+    :focus-visible{outline:3px solid var(--pink-t);outline-offset:3px}
+
+    /* 押せる札は全部これ。影の無い札（.htag・.item-cat）は飾り */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+      min-height:46px;padding:0 1.1rem;border:2px solid var(--ink);border-radius:99px;
+      background-color:var(--card);color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+      font:700 1rem/1.4 var(--font);white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      transition:translate .2s var(--spring),box-shadow .2s,background-color .2s;
+    }
+    .btn-s{padding:0 .75rem;font-size:.875rem}
+    @media(hover:hover){.btn:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--pink-d);background-color:var(--yellow)}}
+    .btn:active{translate:2px 2px;box-shadow:1px 1px 0 var(--ink);transition-duration:.06s}
+
+    .skip{position:fixed;z-index:60;top:12px;left:var(--gut);translate:0 -80px}
+    .skip:focus{translate:none}
+
     header{
       position:sticky;top:0;z-index:50;background:var(--bg);
-      padding:1rem clamp(1.2rem,4vw,3rem);
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      min-height:var(--bar);padding-inline:var(--side);
+      display:flex;align-items:center;justify-content:space-between;gap:.75rem;
       border-bottom:3px dotted var(--pink);
     }
     .brand{
-      font-weight:900;font-size:1.4rem;letter-spacing:.05em;
-      display:flex;align-items:center;gap:.6rem;color:var(--pink-d);
+      min-height:46px;font-weight:900;font-size:clamp(1.2rem,6.67vw,1.5rem);letter-spacing:.05em;white-space:nowrap;
+      display:flex;align-items:center;gap:.6rem;color:var(--pink-h);transition:scale .2s var(--spring);
     }
+    .brand:active{scale:.97;transition-duration:.06s}
     .b-icon{
-      width:2.4rem;height:2.4rem;background:var(--pink-d);border-radius:50%;
-      position:relative;animation:wig 4s ease-in-out infinite;
+      flex:none;width:2.4rem;height:2.4rem;background:var(--pink-d);border-radius:50%;
+      position:relative;animation:wig 4s ease-in-out infinite;transition:scale .25s var(--spring);
     }
+    .brand:hover .b-icon{scale:1.12}
     .b-icon::before{content:"";position:absolute;top:35%;left:25%;width:.4rem;height:.4rem;border-radius:50%;background:#fff;box-shadow:.85rem 0 0 #fff}
     .b-icon::after{content:"";position:absolute;bottom:30%;left:50%;width:.7rem;height:.35rem;border-radius:0 0 .5rem .5rem;background:#3a2b3e;transform:translateX(-50%)}
     @keyframes wig{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
-    nav ul{list-style:none;display:flex;gap:clamp(.8rem,2vw,1.4rem);font-weight:700;font-size:.9rem}
-    nav a{
-      padding:.3em 1em;border-radius:99px;background:var(--card);
-      border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);
-      transition:transform .2s,box-shadow .2s;
-    }
-    nav a:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--pink-d);background:var(--yellow)}
 
-    .hero{
-      padding:clamp(3rem,7vw,5rem) clamp(1.2rem,4vw,3rem);
-      max-width:1100px;margin:0 auto;
-      display:grid;grid-template-columns:1fr;gap:clamp(2rem,4vw,3rem);align-items:center;
+    .menu-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+    .menu-btn path{transform-box:fill-box;transform-origin:center;transition:translate .25s var(--spring),rotate .25s var(--spring)}
+    .site-nav:has(:popover-open) .menu-btn{translate:2px 2px;box-shadow:1px 1px 0 var(--ink);background-color:var(--yellow)}
+    .site-nav:has(:popover-open) .menu-btn path{translate:0 3px;rotate:45deg}
+    .site-nav:has(:popover-open) .menu-btn path + path{translate:0 -3px;rotate:-45deg}
+    #site-menu{overflow:visible;color:inherit}
+    @media(width<720px){
+      /* ふきだし。しっぽの先（メニューボタンの下）を支点に、弾んで出る */
+      #site-menu{
+        position:fixed;inset:auto;top:calc(var(--bar) + 10px);right:var(--gut);
+        width:14rem;padding:1.1rem 1.2rem 1.25rem 1.1rem;
+        background:var(--card);border:3px solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow);
+        transform-origin:calc(100% - 52px) -12px;opacity:0;scale:.6;
+        transition-property:opacity,scale,display,overlay;transition-duration:.15s;transition-timing-function:ease-in;transition-behavior:allow-discrete;
+      }
+      #site-menu:popover-open{display:grid;gap:.85rem;opacity:1;scale:1;transition-duration:.34s;transition-timing-function:var(--spring)}
+      @starting-style{#site-menu:popover-open{opacity:0;scale:.6}}
+      #site-menu::before{
+        content:"";position:absolute;top:-13px;right:42px;width:20px;height:20px;rotate:45deg;
+        background:var(--card);border:solid var(--ink);border-width:3px 0 0 3px;border-top-left-radius:5px;
+      }
+      #site-menu a{width:100%;min-height:48px;justify-content:flex-start;gap:.7rem;padding:0 .8rem;background-color:var(--c)}
+      #site-menu a::before{
+        content:"";width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;
+        background:radial-gradient(circle at 32% 46%,var(--ink) 1.8px,#0000 2.3px),radial-gradient(circle at 68% 46%,var(--ink) 1.8px,#0000 2.3px),var(--card);
+      }
     }
-    @media(min-width:880px){.hero{grid-template-columns:1.2fr .8fr}}
-    .hero h1{font-weight:900;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.2;letter-spacing:.02em}
+    @media(width<358px){.menu-btn svg{display:none}}
+    @supports not selector(:popover-open){#site-menu{display:none}}
+    @media(width>=720px){
+      :root{--sec:5rem;--bar:75px}
+      .menu-btn{display:none}
+      #site-menu{position:static;display:flex;gap:.75rem;border:0;background:none}
+    }
+
+    .sec{padding:var(--sec) var(--side) 0}
+    .hero{display:grid;gap:clamp(2rem,4vw,3rem);align-items:center}
+    .hero h1{font-weight:900;font-size:clamp(1.7rem,8.9vw,4rem);line-height:1.3;letter-spacing:.02em}
     .hero h1 .pop{
       display:inline-block;background:var(--yellow);padding:0 .15em;border-radius:.3em;
-      border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-2deg);margin:.1em 0;
+      border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);rotate:-2deg;margin:.1em .1em .1em 0;
     }
-    .hero h1 .pink{color:var(--pink-d)}
-    .hero p{font-size:1.05rem;margin-top:1.5rem;max-width:30em}
+    .hero h1 .pink{color:var(--pink-h)}
+    .hero p{margin-top:1.5rem}
     .htags{margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.6rem}
     .htag{font-size:.82rem;font-weight:700;padding:.3em 1em;border-radius:99px;background:var(--card);border:2px solid var(--ink)}
     .htag.p{background:var(--pink)}.htag.y{background:var(--yellow)}
     .htag.b{background:var(--blue)}.htag.g{background:var(--green)}
 
-    .chars{position:relative;min-height:320px}
-    .ch{position:absolute;width:140px;height:140px}
-    .ch-1{top:0;left:8%;animation:bob1 3.5s ease-in-out infinite}
-    .ch-2{top:25%;right:0;animation:bob2 4s ease-in-out infinite}
-    .ch-3{bottom:0;left:30%;animation:bob1 4.5s ease-in-out infinite}
+    /* 狭い画面は肩を並べ、広い画面は 1 匹が後ろに立つ。どちらも輪郭が少し重なる */
+    .chars{display:flex;justify-content:center;align-items:flex-end;width:100%;max-width:26rem;margin-inline:auto}
+    .ch{flex:none;overflow:visible}
+    .ch-1{width:37%;animation:bob1 3.5s ease-in-out infinite}
+    .ch-2{width:35.2%;margin-left:-2.8%;animation:bob2 4s ease-in-out infinite}
+    .ch-3{width:33.3%;margin-left:-2.8%;animation:bob1 4.5s ease-in-out infinite}
     @keyframes bob1{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
     @keyframes bob2{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-12px) rotate(-4deg)}}
-
-    .shou{
-      padding:clamp(2rem,4vw,3rem) clamp(1.2rem,4vw,3rem) 1.5rem;
-      max-width:1100px;margin:0 auto;
-      display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    @media(width>=720px){
+      .hero{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+      .hero h1{font-size:clamp(2.5rem,5.7vw,4rem)}
+      .hero p{font-size:1.05rem}
+      .chars{flex-wrap:wrap;max-width:none}
+      .ch-1{width:54.8%}
+      .ch-2{width:52%;margin:-13% 0 0}
+      .ch-3{width:49.3%;margin:-13% 0 0 -2.5%}
     }
-    .shou h2{font-weight:900;font-size:clamp(1.6rem,2.8vw,2.2rem);display:flex;align-items:center;gap:.7rem}
-    .shou h2::before{content:"";width:1.8rem;height:1.8rem;background:var(--pink-d);border-radius:50%}
+
+    @media(width>=960px){.hero .line{display:inline-block}} /* 1 文が 1 行に入る幅から、文ごとに改行 */
+
+    .shou{margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;flex-wrap:wrap}
+    .shou h2{font-weight:900;font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.4;display:flex;align-items:center;gap:.7rem}
+    .shou h2::before{content:"";flex:none;width:1.8rem;height:1.8rem;background:var(--pink-d);border-radius:50%}
     .shou .no{font-size:.82rem;font-weight:700;color:var(--soft)}
 
-    .items{
-      max-width:1100px;margin:0 auto;
-      padding:0 clamp(1.2rem,4vw,3rem) clamp(3rem,5vw,4rem);
-      display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));
-      gap:clamp(1.2rem,2vw,1.8rem);
-    }
-    .item{
-      background:var(--card);border:3px solid var(--ink);border-radius:18px;
-      box-shadow:5px 5px 0 var(--ink);transition:transform .2s,box-shadow .2s;overflow:hidden;
-    }
-    .item:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 var(--pink-d)}
+    .items,.friends-grid{display:grid;gap:clamp(1rem,2.2vw,1.8rem)}
+    .items{grid-template-columns:repeat(2,minmax(0,1fr))}
+    @media(width>=720px){.items,.friends-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .item,.friend,.news-list,.info-card{border:3px solid var(--ink);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+    .item{position:relative;display:flex;flex-direction:column;transition:translate .2s,box-shadow .2s}
+    .item:hover,.item:focus-within{z-index:1} /* はじけたシールが、となりのカードの下に入らないように */
+    @media(hover:hover){.item:hover{translate:-3px -3px;box-shadow:8px 8px 0 var(--pink-d)}}
     .item-img{
       aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
-      position:relative;border-bottom:3px solid var(--ink);
+      position:relative;border-bottom:3px solid var(--ink);border-radius:calc(var(--r) - 3px) calc(var(--r) - 3px) 0 0;
     }
     .item-img.p{background:var(--pink)}.item-img.y{background:var(--yellow)}
     .item-img.b{background:var(--blue)}.item-img.g{background:var(--green)}.item-img.c{background:var(--cream)}
     .item-img svg{width:65%;height:auto}
     .item-cat{
       position:absolute;top:.6rem;right:.6rem;
-      font-size:.65rem;font-weight:900;letter-spacing:.1em;
-      padding:.25em .7em;background:var(--ink);color:#fff;border-radius:99px;
+      font-size:.75rem;font-weight:900;letter-spacing:.08em;line-height:1.5;
+      padding:.2em .7em;background:var(--ink);color:#fff;border-radius:99px;
     }
-    .item-cap{padding:1rem 1.2rem 1.2rem}
-    .item h3{font-weight:700;font-size:1rem;line-height:1.4;margin-bottom:.4rem}
-    .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem}
-    .item .price{font-weight:900;color:var(--pink-d);font-size:1.1rem}
-    .item .price small{font-size:.65em;color:var(--soft);font-weight:500;margin-right:.1em}
+    .item-cap{flex:1;display:flex;flex-direction:column;padding:.8rem .65rem .9rem}
+    .item h3{font-weight:700;font-size:.95rem;line-height:1.45}
+    .item .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem;margin-top:auto;padding-top:.7rem}
+    .item .price{font-weight:900;color:var(--pink-t);font-size:1.15rem;line-height:1.3}
+    .item .price small{font-size:.75em;color:var(--soft);font-weight:700;margin-right:.1em}
+    @media(width>=720px){
+      .item-cap{padding:1rem 1.2rem 1.2rem}
+      .item h3{font-size:1rem}
+      .item .price{font-size:1.3rem}
+    }
 
-    .friends{
-      background:var(--pink);padding:clamp(3rem,5vw,4rem) clamp(1.2rem,4vw,3rem);
-      border-top:3px dotted var(--ink);border-bottom:3px dotted var(--ink);
-    }
-    .friends-grid{
-      max-width:1100px;margin:0 auto;
-      display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:2rem;
-    }
-    .friend{
-      background:var(--card);border:3px solid var(--ink);border-radius:20px;
-      padding:1.5rem;text-align:center;box-shadow:4px 4px 0 var(--ink);
-    }
-    .friend svg{width:90px;height:90px;margin:0 auto 1rem}
-    .friend h3{font-weight:900;font-size:1.2rem;margin-bottom:.3rem}
-    .friend .yomi{font-size:.78rem;color:var(--soft);font-weight:500;margin-bottom:.8rem;letter-spacing:.1em}
-    .friend p{font-size:.85rem;line-height:1.7}
+    /* いいね。押すとハートがもちっとつぶれて弾み、シールの粒がはじける（動きの手本：UI Moments「Like Burst」, MIT） */
+    .like{min-width:4.8rem;padding:0 .6rem;gap:.3rem;color:var(--pink-t)}
+    @media(width>=720px){.like{min-width:5.8rem;font-size:1rem}}
+    @media(hover:hover){.like:hover{background-color:#ffe4eb}}
+    .like[aria-pressed=true]{translate:2px 2px;box-shadow:1px 1px 0 var(--ink);background-color:#ffe4eb}
+    .like[aria-pressed=true]:active{translate:3px 3px;box-shadow:0 0 0 var(--ink)}
+    .like-heart{position:relative;display:grid;place-items:center}
+    .like-heart svg{width:25px;height:25px;overflow:visible;fill:#fff;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;transform-origin:50% 85%;transition:fill .2s}
+    .like[aria-pressed=true] svg{fill:var(--pink-d)}
+    .like-count{display:grid;overflow:hidden;line-height:22px;font-variant-numeric:tabular-nums}
+    .like-count > *{grid-area:1/1}
+    .burst,.burst > *{position:absolute;inset:0;margin:auto;border-radius:50%;pointer-events:none}
+    .burst > *{opacity:0}
+    .burst b{border:3px solid var(--pink-d)}
+    .burst i{width:9px;height:9px;border:1.5px solid var(--ink);background:var(--pink)}
+    .burst i:nth-child(4n+2){background:var(--blue)}
+    .burst i:nth-child(4n+3){background:var(--yellow)}
+    .burst i:nth-child(4n){background:var(--green)}
 
-    .news{max-width:900px;margin:0 auto;padding:clamp(3rem,5vw,4rem) clamp(1.2rem,4vw,3rem)}
-    .news-list{
-      background:var(--card);border:3px solid var(--ink);border-radius:18px;
-      box-shadow:5px 5px 0 var(--ink);padding:1.5rem 2rem;
-    }
-    .news-item{
-      display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;
-      padding:1rem 0;border-bottom:2px dotted var(--pink);
-    }
+    .friends{margin-top:var(--sec);padding-bottom:var(--sec);background:var(--pink);border-block:3px dotted var(--ink)}
+    .friends .no{color:var(--ink)}
+    .friend{padding:1.5rem;text-align:center}
+    .friend svg{display:block;width:8rem;margin:0 auto .75rem}
+    .friend h3{font-weight:900;font-size:1.2rem;line-height:1.5}
+    .friend .yomi{font-size:.78rem;color:var(--soft);font-weight:500;margin-bottom:.6rem;letter-spacing:.1em}
+    .friend p{font-size:.95rem;line-height:1.7;text-wrap:balance}
+
+    .news-list{padding:.4rem 1.2rem}
+    .news-item{padding:1.1rem 0;border-bottom:2px dotted var(--pink)}
     .news-item:last-child{border-bottom:none}
-    .news-date{font-weight:700;color:var(--pink-d);font-size:.95rem;white-space:nowrap}
-    .news-item h4{font-weight:700;font-size:1rem}
-
-    .info{max-width:900px;margin:0 auto;padding:clamp(2rem,3vw,3rem) clamp(1.2rem,4vw,3rem)}
-    .info-card{
-      background:var(--yellow);border:3px solid var(--ink);border-radius:24px;
-      box-shadow:6px 6px 0 var(--ink);padding:clamp(1.8rem,3vw,2.4rem);
+    .news-date{font-weight:700;color:var(--pink-t);font-size:.95rem;white-space:nowrap}
+    .news-item h3{font-weight:700;font-size:1rem;line-height:1.6}
+    @media(width>=720px){
+      .news-list{padding:.75rem 2rem}
+      .news-item{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;gap:1.5rem}
     }
-    .info-card h3{font-weight:900;font-size:1.5rem;margin-bottom:1rem}
-    .info-card dl{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.5rem;font-size:.95rem}
-    .info-card dt{font-weight:700;color:var(--pink-d);white-space:nowrap}
 
-    footer{padding:1.5rem clamp(1.2rem,4vw,3rem);text-align:center;font-size:.78rem;color:var(--soft);letter-spacing:.1em}
+    .info-card{background:var(--yellow);padding:clamp(1.4rem,3vw,2.4rem)}
+    .info-card h2{font-weight:900;font-size:1.5rem;line-height:1.4;margin-bottom:1rem}
+    .info-card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16.5rem,100%),1fr));gap:.5rem 1.8rem;font-size:.95rem}
+    .info-card dl div{display:grid;grid-template-columns:2em 1fr;gap:1.25rem}
+    .info-card dt{font-weight:700;color:var(--pink-t)}
+    @media(width>=720px){.info-card{display:grid;grid-template-columns:1fr 2fr;gap:0 1.8rem}}
+
+    footer{padding:2.5rem var(--side) 2rem;text-align:center;font-size:.78rem;color:var(--soft);letter-spacing:.08em}
+
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+    }
   </style>
 </head>
 <body>
 
+<a class="btn skip" href="#main">本文へ</a>
+
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <g id="shizuku">
+      <circle cx="50" cy="55" r="38" fill="#a8dcee" stroke="#3a2b3e" stroke-width="3"/>
+      <circle cx="40" cy="50" r="4" fill="#3a2b3e"/><circle cx="60" cy="50" r="4" fill="#3a2b3e"/>
+      <circle cx="42" cy="48" r="1.5" fill="#fff"/><circle cx="62" cy="48" r="1.5" fill="#fff"/>
+      <path d="M42 65 Q50 72 58 65" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="32" cy="68" rx="5" ry="3" fill="#ff7ba1" opacity=".7"/>
+      <ellipse cx="68" cy="68" rx="5" ry="3" fill="#ff7ba1" opacity=".7"/>
+      <path d="M50 20 Q44 10 38 18" stroke="#3a2b3e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="mame">
+      <ellipse cx="50" cy="60" rx="36" ry="30" fill="#ffe566" stroke="#3a2b3e" stroke-width="3"/>
+      <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
+      <path d="M44 68 Q50 73 56 68" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="32" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
+      <ellipse cx="68" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
+    </g>
+    <g id="fuku">
+      <ellipse cx="50" cy="58" rx="34" ry="34" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="3"/>
+      <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
+      <ellipse cx="50" cy="67" rx="3" ry="2" fill="#3a2b3e"/>
+      <ellipse cx="32" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
+      <ellipse cx="68" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
+      <path d="M30 36 L36 28 L42 36 Z M58 36 L64 28 L70 36 Z" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2.5"/>
+    </g>
+    <path id="heart" d="M12 20.5C6.2 16.6 3 13.3 3 9.4A4.9 4.9 0 0 1 12 6.7a4.9 4.9 0 0 1 9 2.7c0 3.9-3.2 7.2-9 11.1Z"/>
+  </defs>
+</svg>
+
 <header>
-  <a class="brand" href="../"><span class="b-icon" aria-hidden="true"></span>POCO POCO</a>
-  <nav><ul>
-    <li><a href="#items">商品</a></li>
-    <li><a href="#friends">なかま</a></li>
-    <li><a href="#news">お知らせ</a></li>
-    <li><a href="#info">店</a></li>
-  </ul></nav>
+  <a class="brand" href="#main"><span class="b-icon" aria-hidden="true"></span>POCO POCO</a>
+  <nav class="site-nav" aria-label="ページ内">
+    <button class="btn btn-s menu-btn" type="button" popovertarget="site-menu" aria-controls="site-menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h14"/><path d="M3 13h14"/></svg><span>メニュー</span>
+    </button>
+    <ul id="site-menu" popover="auto">
+      <li><a class="btn" href="#items" style="--c:var(--pink)">商品</a></li>
+      <li><a class="btn" href="#friends" style="--c:var(--blue)">なかま</a></li>
+      <li><a class="btn" href="#news" style="--c:var(--yellow)">おしらせ</a></li>
+      <li><a class="btn" href="#info" style="--c:var(--green)">お店</a></li>
+    </ul>
+  </nav>
 </header>
 
-<main>
+<main id="main">
 
-  <section class="hero">
+  <section class="sec hero">
     <div>
-      <h1>毎日の<span class="pink">お勉強</span>を、<br><span class="pop">ちょっと たのしく</span>。</h1>
-      <p>シャープペン、ノート、消しゴム、ふでばこ。学校で使う文房具を、3人のなかま（しずく・まめ・ふくちゃん）と一緒に。小学生・中学生のためのキャラクター文房具店です。</p>
-      <div class="htags">
-        <span class="htag p">シャープペン</span>
-        <span class="htag y">ふでばこ</span>
-        <span class="htag b">ノート</span>
-        <span class="htag g">消しゴム</span>
-        <span class="htag p">ステッカー</span>
-      </div>
+      <h1><span class="ph">毎日の<span class="pink">お勉強</span>を、</span><br><span class="ph"><span class="pop">ちょっとたのしく</span>。</span></h1>
+      <p><span class="line">シャープペン、ノート、消しゴム、<span class="ph">ふでばこ。</span><span class="ph">学校で<wbr>使う</span><span class="ph">文房具を、</span></span><span class="line"><span class="ph">3人のなかま</span><span class="ph">（しずく・<wbr>まめ・<wbr>ふくちゃん）</span><span class="ph">と<wbr>一緒に。</span></span><span class="line"><span class="ph">小学生・</span><span class="ph">中学生のための</span><span class="ph">キャラクター</span><span class="ph">文房具店です。</span></span></p>
+      <ul class="htags">
+        <li class="htag p">シャープペン</li>
+        <li class="htag y">ふでばこ</li>
+        <li class="htag b">ノート</li>
+        <li class="htag g">消しゴム</li>
+        <li class="htag p">ステッカー</li>
+      </ul>
     </div>
     <div class="chars" aria-hidden="true">
-      <svg class="ch ch-1" viewBox="0 0 100 100">
-        <circle cx="50" cy="55" r="38" fill="#a8dcee" stroke="#3a2b3e" stroke-width="3"/>
-        <circle cx="40" cy="50" r="4" fill="#3a2b3e"/><circle cx="60" cy="50" r="4" fill="#3a2b3e"/>
-        <circle cx="42" cy="48" r="1.5" fill="#fff"/><circle cx="62" cy="48" r="1.5" fill="#fff"/>
-        <path d="M42 65 Q50 72 58 65" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="32" cy="68" rx="5" ry="3" fill="#ff7ba1" opacity=".7"/>
-        <ellipse cx="68" cy="68" rx="5" ry="3" fill="#ff7ba1" opacity=".7"/>
-        <path d="M50 20 Q44 10 38 18" stroke="#3a2b3e" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <svg class="ch ch-2" viewBox="0 0 100 100">
-        <ellipse cx="50" cy="60" rx="36" ry="30" fill="#ffe566" stroke="#3a2b3e" stroke-width="3"/>
-        <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
-        <path d="M44 68 Q50 73 56 68" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="32" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
-        <ellipse cx="68" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
-      </svg>
-      <svg class="ch ch-3" viewBox="0 0 100 100">
-        <ellipse cx="50" cy="58" rx="34" ry="34" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="3"/>
-        <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
-        <ellipse cx="50" cy="67" rx="3" ry="2" fill="#3a2b3e"/>
-        <ellipse cx="32" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
-        <ellipse cx="68" cy="68" rx="4" ry="2.5" fill="#ff7ba1" opacity=".7"/>
-        <path d="M30 36 L36 28 L42 36 Z M58 36 L64 28 L70 36 Z" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2.5"/>
-      </svg>
+      <svg class="ch ch-1" viewBox="10 12 80 83"><use href="#shizuku"/></svg>
+      <svg class="ch ch-2" viewBox="12 28 76 64"><use href="#mame"/></svg>
+      <svg class="ch ch-3" viewBox="14 22 72 72"><use href="#fuku"/></svg>
     </div>
   </section>
 
-  <div class="shou" id="items">
-    <h2>みんなの定番</h2>
-    <span class="no">— STAPLES · 06</span>
-  </div>
-  <section class="items">
-    <article class="item">
-      <div class="item-img p">
-        <span class="item-cat">PENCIL CASE</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="15" y="40" width="70" height="35" rx="17" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
-          <line x1="15" y1="57" x2="85" y2="57" stroke="#3a2b3e" stroke-width="2"/>
-          <circle cx="78" cy="57" r="4" fill="#ff7ba1" stroke="#3a2b3e" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>もちもちふでばこ ピンク</h3>
-        <div class="row"><span class="price"><small>¥</small>980</span><span style="color:#ff7ba1">♡ 124</span></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="item-img y">
-        <span class="item-cat">SHARP</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="44" y="15" width="12" height="65" fill="#ff7ba1" stroke="#3a2b3e" stroke-width="2"/>
-          <rect x="46" y="80" width="8" height="8" fill="#3a2b3e"/>
-          <line x1="50" y1="88" x2="50" y2="95" stroke="#3a2b3e" stroke-width="2"/>
-          <circle cx="50" cy="22" r="4" fill="#fff" stroke="#3a2b3e" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>ふくちゃんシャープ 0.5</h3>
-        <div class="row"><span class="price"><small>¥</small>480</span><span style="color:#ff7ba1">♡ 89</span></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="item-img b">
-        <span class="item-cat">ERASER</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="25" y="35" width="50" height="30" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
-          <rect x="25" y="35" width="50" height="8" fill="#ff7ba1"/>
-          <circle cx="38" cy="55" r="2" fill="#3a2b3e"/><circle cx="62" cy="55" r="2" fill="#3a2b3e"/>
-          <path d="M45 60 Q50 63 55 60" stroke="#3a2b3e" stroke-width="1.5" fill="none"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>しずくの けしごむ</h3>
-        <div class="row"><span class="price"><small>¥</small>180</span><span style="color:#ff7ba1">♡ 203</span></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="item-img g">
-        <span class="item-cat">NOTE</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <rect x="20" y="15" width="55" height="70" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
-          <line x1="28" y1="30" x2="68" y2="30" stroke="#a8dcee" stroke-width="1.2"/>
-          <line x1="28" y1="40" x2="68" y2="40" stroke="#a8dcee" stroke-width="1.2"/>
-          <line x1="28" y1="50" x2="60" y2="50" stroke="#a8dcee" stroke-width="1.2"/>
-          <line x1="28" y1="60" x2="68" y2="60" stroke="#a8dcee" stroke-width="1.2"/>
-          <circle cx="65" cy="22" r="6" fill="#ffe566" stroke="#3a2b3e" stroke-width="1.5"/>
-          <rect x="75" y="20" width="10" height="60" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2.5"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>B5 まめノート 横罫</h3>
-        <div class="row"><span class="price"><small>¥</small>280</span><span style="color:#ff7ba1">♡ 67</span></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="item-img c">
-        <span class="item-cat">STICKER</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="35" cy="40" r="14" fill="#a8dcee" stroke="#3a2b3e" stroke-width="2"/>
-          <circle cx="65" cy="50" r="14" fill="#ffe566" stroke="#3a2b3e" stroke-width="2"/>
-          <circle cx="45" cy="70" r="14" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2"/>
-          <circle cx="32" cy="38" r="2" fill="#3a2b3e"/><circle cx="38" cy="38" r="2" fill="#3a2b3e"/>
-          <circle cx="62" cy="48" r="2" fill="#3a2b3e"/><circle cx="68" cy="48" r="2" fill="#3a2b3e"/>
-          <circle cx="42" cy="68" r="2" fill="#3a2b3e"/><circle cx="48" cy="68" r="2" fill="#3a2b3e"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>なかま ステッカー（3枚組）</h3>
-        <div class="row"><span class="price"><small>¥</small>350</span><span style="color:#ff7ba1">♡ 312</span></div>
-      </div>
-    </article>
-    <article class="item">
-      <div class="item-img p">
-        <span class="item-cat">SCISSORS</span>
-        <svg viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="35" cy="35" r="14" fill="none" stroke="#3a2b3e" stroke-width="2.5"/>
-          <circle cx="65" cy="35" r="14" fill="none" stroke="#3a2b3e" stroke-width="2.5"/>
-          <path d="M45 40 L55 80 L52 82 L42 42 Z" fill="#fff" stroke="#3a2b3e" stroke-width="2"/>
-          <path d="M55 40 L45 80 L48 82 L58 42 Z" fill="#fff" stroke="#3a2b3e" stroke-width="2"/>
-        </svg>
-      </div>
-      <div class="item-cap">
-        <h3>こども はさみ ピンク</h3>
-        <div class="row"><span class="price"><small>¥</small>620</span><span style="color:#ff7ba1">♡ 45</span></div>
-      </div>
-    </article>
+  <section class="sec" id="items" aria-labelledby="t-items">
+    <div class="shou">
+      <h2 id="t-items">みんなの定番</h2>
+      <span class="no">— STAPLES · 06</span>
+    </div>
+    <div class="items">
+      <article class="item">
+        <div class="item-img p">
+          <span class="item-cat">PENCIL CASE</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="15" y="40" width="70" height="35" rx="17" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
+            <line x1="15" y1="57" x2="85" y2="57" stroke="#3a2b3e" stroke-width="2"/>
+            <circle cx="78" cy="57" r="4" fill="#ff7ba1" stroke="#3a2b3e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n1"><span class="ph">もちもち</span><span class="ph">ふでばこ</span><span class="ph paren">（ピンク）</span></h3>
+          <div class="row"><span class="price"><small>¥</small>980</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n1"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>124</span></span></button></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img y">
+          <span class="item-cat">SHARP</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="44" y="15" width="12" height="65" fill="#ff7ba1" stroke="#3a2b3e" stroke-width="2"/>
+            <rect x="46" y="80" width="8" height="8" fill="#3a2b3e"/>
+            <line x1="50" y1="88" x2="50" y2="95" stroke="#3a2b3e" stroke-width="2"/>
+            <circle cx="50" cy="22" r="4" fill="#fff" stroke="#3a2b3e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n2"><span class="ph">ふくちゃん</span><span class="ph">シャープ 0.5</span></h3>
+          <div class="row"><span class="price"><small>¥</small>480</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n2"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>89</span></span></button></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img b">
+          <span class="item-cat">ERASER</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="25" y="35" width="50" height="30" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
+            <rect x="25" y="35" width="50" height="8" fill="#ff7ba1"/>
+            <circle cx="38" cy="55" r="2" fill="#3a2b3e"/><circle cx="62" cy="55" r="2" fill="#3a2b3e"/>
+            <path d="M45 60 Q50 63 55 60" stroke="#3a2b3e" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n3"><span class="ph">しずくの</span><span class="ph">けしごむ</span></h3>
+          <div class="row"><span class="price"><small>¥</small>180</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n3"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>203</span></span></button></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img g">
+          <span class="item-cat">NOTE</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="20" y="15" width="55" height="70" fill="#fff" stroke="#3a2b3e" stroke-width="2.5"/>
+            <line x1="28" y1="30" x2="68" y2="30" stroke="#a8dcee" stroke-width="1.2"/>
+            <line x1="28" y1="40" x2="68" y2="40" stroke="#a8dcee" stroke-width="1.2"/>
+            <line x1="28" y1="50" x2="60" y2="50" stroke="#a8dcee" stroke-width="1.2"/>
+            <line x1="28" y1="60" x2="68" y2="60" stroke="#a8dcee" stroke-width="1.2"/>
+            <circle cx="65" cy="22" r="6" fill="#ffe566" stroke="#3a2b3e" stroke-width="1.5"/>
+            <rect x="75" y="20" width="10" height="60" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n4"><span class="ph">B5 まめノート</span><span class="ph paren">（横罫）</span></h3>
+          <div class="row"><span class="price"><small>¥</small>280</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n4"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>67</span></span></button></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img c">
+          <span class="item-cat">STICKER</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="35" cy="40" r="14" fill="#a8dcee" stroke="#3a2b3e" stroke-width="2"/>
+            <circle cx="65" cy="50" r="14" fill="#ffe566" stroke="#3a2b3e" stroke-width="2"/>
+            <circle cx="45" cy="70" r="14" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="2"/>
+            <circle cx="32" cy="38" r="2" fill="#3a2b3e"/><circle cx="38" cy="38" r="2" fill="#3a2b3e"/>
+            <circle cx="62" cy="48" r="2" fill="#3a2b3e"/><circle cx="68" cy="48" r="2" fill="#3a2b3e"/>
+            <circle cx="42" cy="68" r="2" fill="#3a2b3e"/><circle cx="48" cy="68" r="2" fill="#3a2b3e"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n5"><span class="ph">なかま</span><span class="ph">ステッカー</span><span class="ph paren">（3枚組）</span></h3>
+          <div class="row"><span class="price"><small>¥</small>350</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n5"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>312</span></span></button></div>
+        </div>
+      </article>
+      <article class="item">
+        <div class="item-img p">
+          <span class="item-cat">SCISSORS</span>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="35" cy="35" r="14" fill="none" stroke="#3a2b3e" stroke-width="2.5"/>
+            <circle cx="65" cy="35" r="14" fill="none" stroke="#3a2b3e" stroke-width="2.5"/>
+            <path d="M45 40 L55 80 L52 82 L42 42 Z" fill="#fff" stroke="#3a2b3e" stroke-width="2"/>
+            <path d="M55 40 L45 80 L48 82 L58 42 Z" fill="#fff" stroke="#3a2b3e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="item-cap">
+          <h3 id="n6"><span class="ph">こどもはさみ</span><span class="ph paren">（ピンク）</span></h3>
+          <div class="row"><span class="price"><small>¥</small>620</span><button class="btn btn-s like" type="button" aria-pressed="false" aria-describedby="n6"><span class="like-heart"><svg viewBox="0 0 24 24" role="img" aria-label="いいね"><use href="#heart"/></svg></span><span class="like-count"><span>45</span></span></button></div>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <section class="friends" id="friends">
-    <div class="shou" style="padding:0 0 1.5rem">
-      <h2>3にんの なかま</h2>
+  <section class="sec friends" id="friends" aria-labelledby="t-friends">
+    <div class="shou">
+      <h2 id="t-friends">3にんのなかま</h2>
       <span class="no">— FRIENDS</span>
     </div>
     <div class="friends-grid">
       <div class="friend">
-        <svg viewBox="0 0 100 100">
-          <circle cx="50" cy="55" r="38" fill="#a8dcee" stroke="#3a2b3e" stroke-width="3"/>
-          <circle cx="40" cy="50" r="4" fill="#3a2b3e"/><circle cx="60" cy="50" r="4" fill="#3a2b3e"/>
-          <circle cx="42" cy="48" r="1.5" fill="#fff"/><circle cx="62" cy="48" r="1.5" fill="#fff"/>
-          <path d="M42 65 Q50 72 58 65" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="8 10 84 86" aria-hidden="true"><use href="#shizuku"/></svg>
         <h3>しずく</h3>
         <p class="yomi">SHIZUKU</p>
-        <p>泣き虫だけど、ノートを丁寧にとるのが得意。文房具に水玉模様を増やしてくれる雨の妖精。</p>
+        <p><span class="ph">泣き虫だけど、</span><span class="ph">ノートを<wbr>丁寧に</span><span class="ph">とるのが<wbr>得意。</span><span class="ph">文房具に<wbr>水玉模様を</span><span class="ph">増やしてくれる</span><span class="ph">雨の<wbr>妖精。</span></p>
       </div>
       <div class="friend">
-        <svg viewBox="0 0 100 100">
-          <ellipse cx="50" cy="60" rx="36" ry="30" fill="#ffe566" stroke="#3a2b3e" stroke-width="3"/>
-          <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
-          <path d="M44 68 Q50 73 56 68" stroke="#3a2b3e" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </svg>
+        <svg viewBox="8 10 84 86" aria-hidden="true"><use href="#mame"/></svg>
         <h3>まめ</h3>
         <p class="yomi">MAME</p>
-        <p>いつもにこにこ。ちいさいけど、計算ドリル200ページぶん集中力がある。ふでばこの主。</p>
+        <p><span class="ph">いつもにこにこ。</span><span class="ph">ちいさいけど、</span><span class="ph">計算ドリル</span><span class="ph">200ページぶん</span><span class="ph">集中力がある。</span><span class="ph">ふでばこの<wbr>主。</span></p>
       </div>
       <div class="friend">
-        <svg viewBox="0 0 100 100">
-          <ellipse cx="50" cy="58" rx="34" ry="34" fill="#b8e6a8" stroke="#3a2b3e" stroke-width="3"/>
-          <circle cx="40" cy="55" r="3.5" fill="#3a2b3e"/><circle cx="60" cy="55" r="3.5" fill="#3a2b3e"/>
-          <ellipse cx="50" cy="67" rx="3" ry="2" fill="#3a2b3e"/>
-        </svg>
+        <svg viewBox="8 10 84 86" aria-hidden="true"><use href="#fuku"/></svg>
         <h3>ふくちゃん</h3>
         <p class="yomi">FUKU-CHAN</p>
-        <p>森のうさぎ。お勉強机を「もぐもぐ」しながら片付ける。シャープペンの先生。</p>
+        <p><span class="ph">森のうさぎ。</span><span class="ph">お勉強机を</span><span class="ph">「もぐもぐ」<wbr>しながら</span><span class="ph">片付ける。</span><span class="ph">シャープペンの<wbr>先生。</span></p>
       </div>
     </div>
   </section>
 
-  <section class="news" id="news">
-    <div class="shou" style="padding:0 0 1.5rem">
-      <h2>おしらせ</h2>
+  <section class="sec" id="news" aria-labelledby="t-news">
+    <div class="shou">
+      <h2 id="t-news">おしらせ</h2>
       <span class="no">— NEWS</span>
     </div>
     <div class="news-list">
       <div class="news-item">
         <span class="news-date">09/14（土）</span>
-        <h4>新学期コレクション「あめあがり」発売開始</h4>
+        <h3><span class="ph">新学期コレクション</span><span class="ph paren">「あめあがり」</span><span class="ph">発売開始</span></h3>
       </div>
       <div class="news-item">
         <span class="news-date">09/01（日）</span>
-        <h4>ふでばこ手作りワークショップを開催します（参加無料 / 先着10名）</h4>
+        <h3><span class="ph">ふでばこ手作り</span><span class="ph">ワークショップを</span><span class="ph">開催します</span><span class="ph">（参加無料／先着10名）</span></h3>
       </div>
       <div class="news-item">
         <span class="news-date">08/20（火）</span>
-        <h4>夏休みあけ応援 ・ ノート全品20%OFF（8/25まで）</h4>
+        <h3><span class="ph">夏休みあけ応援・</span><span class="ph">ノート全品20%OFF</span><span class="ph">（8/25まで）</span></h3>
       </div>
     </div>
   </section>
 
-  <section class="info" id="info">
+  <section class="sec" id="info" aria-labelledby="t-info">
     <div class="info-card">
-      <h3>POCO POCO のお店</h3>
+      <h2 id="t-info">POCO POCO のお店</h2>
       <dl>
-        <dt>店名</dt><dd>POCO POCO（ポコポコ）</dd>
-        <dt>住所</dt><dd>東京都世田谷区下北沢 2-12-3 / 2F</dd>
-        <dt>営業</dt><dd>平日 12:00 – 19:00 / 土日 11:00 – 19:00</dd>
-        <dt>定休</dt><dd>火曜日</dd>
-        <dt>電話</dt><dd>03-xxxx-xxxx</dd>
+        <div><dt>店名</dt><dd>POCO POCO（ポコポコ）</dd></div>
+        <div><dt>住所</dt><dd><span class="ph">東京都世田谷区下北沢</span> <span class="ph">2-12-3 / 2F</span></dd></div>
+        <div><dt>営業</dt><dd>平日 12:00 – 19:00<br>土日 11:00 – 19:00</dd></div>
+        <div><dt>定休</dt><dd>火曜日</dd></div>
+        <div><dt>電話</dt><dd>03-xxxx-xxxx</dd></div>
       </dl>
     </div>
   </section>
 
 </main>
 
-<footer>© 2026 POCO POCO ／ 架空店舗・デザイン研究用</footer>
+<footer><span class="ph">© 2026 POCO POCO</span>／<span class="ph">架空店舗・デザイン研究用</span></footer>
+
+<script>
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+
+// メニュー：リンクを押したとき・横に並ぶ幅になったときに閉じる（外側を押す・Esc はブラウザが閉じる）
+const menu=document.getElementById('site-menu');
+const shut=()=>{if(menu.matches(':popover-open'))menu.hidePopover()};
+menu.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+matchMedia('(width>=720px)').addEventListener('change',shut);
+
+// いいね：もう一度押すと戻る。数はこの画面の中だけで、保存はしない
+for(const btn of document.querySelectorAll('.like')){
+  const heart=btn.querySelector('svg'),count=btn.querySelector('.like-count');
+  const burst=document.createElement('span');
+  burst.className='burst';burst.setAttribute('aria-hidden','true');
+  burst.innerHTML='<b></b>'+'<i></i>'.repeat(8);
+  heart.after(burst);
+  const [ring,...dots]=burst.children;
+
+  btn.addEventListener('click',()=>{
+    const on=btn.getAttribute('aria-pressed')!=='true';
+    const old=count.firstElementChild,now=old.cloneNode();
+    btn.setAttribute('aria-pressed',on);
+    now.textContent=+old.textContent+(on?1:-1);
+    count.replaceChildren(now);
+    if(calm.matches)return;
+
+    // 数字は、前の数を押し出すように 1 段送る
+    const roll={duration:380,easing:'cubic-bezier(.2,.9,.3,1.12)'},from=on?100:-100;
+    old.setAttribute('aria-hidden','true');
+    count.append(old);
+    now.animate([{translate:`0 ${from}%`,opacity:.2},{translate:'0 0',opacity:1}],roll);
+    old.animate([{translate:'0 0',opacity:1},{translate:`0 ${-from}%`,opacity:.2}],roll).onfinish=()=>old.remove();
+
+    heart.animate(on
+      ?[{scale:'1 1'},{scale:'1.28 .62'},{scale:'.86 1.34'},{scale:'1.08 .92'},{scale:'1 1'}]
+      :[{scale:'1'},{scale:'.82'},{scale:'1'}],{duration:on?520:240,easing:'ease-out'});
+    if(!on)return;
+    ring.animate([{scale:.6,opacity:.9},{scale:2.1,opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.3,1)'});
+    dots.forEach((dot,i)=>{
+      const a=i/dots.length*Math.PI*2+.2,far=i%2?26:34;
+      dot.animate([
+        {translate:'0 0',scale:1,opacity:1},
+        {opacity:1,offset:.7},
+        {translate:`${Math.cos(a)*far}px ${Math.sin(a)*far}px`,scale:.4,opacity:0}
+      ],{duration:560,delay:60,easing:'cubic-bezier(.15,.75,.3,1)'});
+    });
+  });
+}
+</script>
 
 </body>
 </html>
